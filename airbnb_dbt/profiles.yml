@@ -1,0 +1,14 @@
+## DBT itself cant read .env file, So first we need to expose all env data into terminal session, set -a; source .env; set +a
+airbnb_dbt:
+  outputs:
+    dev:
+      account: "{{ env_var('dev_account') }}"
+      database: "{{ env_var('dev_database') }}"
+      password: "{{ env_var('dev_password') }}"
+      role: "{{ env_var('dev_role') }}"
+      schema: "{{ env_var('dev_schema') }}"
+      threads: "{{ env_var('dev_threads') | as_number }}"
+      type: "{{ env_var('dev_type') }}"
+      user: "{{ env_var('dev_user') }}"
+      warehouse: "{{ env_var('dev_warehouse') }}"
+  target: dev
