@@ -1,0 +1,23 @@
+
+{% set query_new %}
+    select 'Query output1' as txt
+    union select 'Query output2' as txt
+{% endset %}
+
+{% set result=run_query(query_new) %}
+
+
+-- select '{{result.columns[0].values() | join(",")}}'
+
+{% if target.name == 'dev' %}
+
+    SELECT *
+    FROM {{ ref('silver_bookings') }}
+    LIMIT 100
+
+{% else %}
+
+    SELECT 'nononononon o'
+    FROM {{ ref('silver_bookings') }}
+
+{% endif %}

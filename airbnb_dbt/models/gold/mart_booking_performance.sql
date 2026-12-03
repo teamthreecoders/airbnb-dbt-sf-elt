@@ -1,0 +1,64 @@
+
+WITH monthly_bookings AS (
+
+    SELECT
+        DATE_TRUNC('MONTH', BOOKING_DATE)::DATE AS BOOKING_MONTH,
+
+        COUNT(DISTINCT BOOKING_ID) AS TOTAL_BOOKINGS,
+
+        COUNT(DISTINCT IFF(
+            LOWER(TRIM(BOOKING_STATUS)) = 'confirmed',
+            BOOKING_ID,
+            NULL
+        )) AS CONFIRMED_BOOKINGS,
+
+        COUNT(DISTINCT IFF(
+            LOWER(TRIM(BOOKING_STATUS)) = 'cancelled',
+            BOOKING_ID,
+            NULL
+        )) AS CANCELLED_BOOKINGS,
+
+        COUNT(DISTINCT IFF(
+            LOWER(TRIM(BOOKING_STATUS)) = 'pending',
+            BOOKING_ID,
+            NULL
+        )) AS PENDING_BOOKINGS,
+
+        SUM(IFF(
+            LOWER(TRIM(BOOKING_STATUS)) = 'confirmed',
+            NIGHTS_BOOKED,
+            NULL
+        )) AS CONFIRMED_NIGHTS
+
+    FROM {{ ref('silver_bookings') }}
+
+    GROUP BY 1
+
+)
+
+SELECT
+    BOOKING_MONTH,
+    YEAR(BOOKING_MONTH) AS BOOKING_YEAR,
+    TO_CHAR(BOOKING_MONTH, 'MMMM') AS BOOKING_MONTH_NAME,
+    'MONTHLY' AS DATA_LEVEL,
+    TOTAL_BOOKINGS,
+    CONFIRMED_BOOKINGS,
+    CANCELLED_BOOKINGS,
+    PENDING_BOOKINGS,
+
+    ROUND(
+        DIV0NULL(CONFIRMED_BOOKINGS, TOTAL_BOOKINGS) * 100,
+        2
+    ) AS CONFIRMATION_RATE_PCT,
+
+    ROUND(
+        DIV0NULL(CANCELLED_BOOKINGS, TOTAL_BOOKINGS) * 100,
+        2
+    ) AS CANCELLATION_RATE_PCT,
+
+    ROUND(
+        DIV0NULL(CONFIRMED_NIGHTS, CONFIRMED_BOOKINGS),
+        2
+    ) AS AVG_NIGHTS_BOOKED
+
+FROM monthly_bookings

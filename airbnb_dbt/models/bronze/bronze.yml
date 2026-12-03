@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: src_bookings_vw
+    description: "View for the bookings data from the core system"
+    columns:
+      - name: booking_id
+        description: "Unique identifier for each booking"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: listing_id
+        description: "Identifier for the listing associated with the booking"
+
+
+  - name: src_listings_vw
+    description: "View for the listings data from the core system"
+    columns:
+        - name: listing_id
+          description: "Unique identifier for each listing"
+          data_tests:
+            - unique
+            - not_null
+  
+
+  - name: src_hosts_vw
+    description: "View for the hosts data from the core system"
+    columns:
+        - name: host_id
+          description: "Unique identifier for each host"
+          data_tests:
+            - unique
+            - not_null
+            

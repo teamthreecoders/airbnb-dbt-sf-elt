@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: silver_bookings
+    config:
+      contract:
+        enforced: true
+    description: "Silver layer table for bookings data"
+    columns:
+    - name: BOOKING_ID 
+      description: "Unique identifier for each booking"
+      data_type: UUID
+    - name: LISTING_ID 
+      description: "Identifier for the listing associated with the booking"
+      data_type: NUMBER(38,0)
+    - name: BOOKING_DATE 
+      description: "Date when the booking was made"
+      data_type: DATE
+    - name: NIGHTS_BOOKED 
+      description: "Number of nights booked for the listing"
+      data_type: NUMBER(38,0)
+    - name: BOOKING_AMOUNT 
+      description: "Total amount for the booking"
+      data_type: NUMBER(38,0)
+    - name: CLEANING_FEE 
+      description: "Cleaning fee for the booking"
+      data_type: NUMBER(38,0)
+    - name: SERVICE_FEE 
+      description: "Service fee for the booking"
+      data_type: NUMBER(38,0)
+    - name: BOOKING_STATUS 
+      description: "Status of the booking (e.g., confirmed, canceled)"
+      data_type: VARCHAR(500)
+    - name: CREATED_AT 
+      description: "Timestamp when the booking was created"
+      data_type: TIMESTAMP_NTZ(9)
+    - name: TOTAL_FEE
+      description: "Total fee for the booking, including cleaning and service fees"
+      data_type: NUMBER(38,0)

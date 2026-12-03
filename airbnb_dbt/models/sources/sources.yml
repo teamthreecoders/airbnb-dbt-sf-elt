@@ -1,0 +1,17 @@
+sources:
+  - name: core_db_raw
+    description: "Raw data from the core system"
+    database: CORE_DB
+    schema: RAW
+    tables:
+      - name: bookings
+        identifier: bookings
+        description: "Bookings data from the core system" 
+
+      - name: listings
+        identifier: listings
+        description: "Listings data from the core system"
+
+      - name: hosts
+        identifier: hosts
+        description: "Hosts data from the core system"
